@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÉLAN – Outils</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#173c50;--blue:#176785;--green:#327c6b;--bg:#f2f7fa;--line:#cbdce4;--accent:#b94f45}
+body{margin:0;font:18px Verdana,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header,main,footer{max-width:1100px;margin:auto;padding:20px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#f5f8f6;border-radius:0 0 24px 24px}
+.brand{text-decoration:none;color:inherit;display:block}.brand strong{display:block;font-size:clamp(42px,6vw,60px);letter-spacing:5px;line-height:1.2}
+.brand strong span:nth-child(1),.brand strong span:nth-child(4){color:#287f9e}.brand strong span:nth-child(2){color:#327c6b}.brand strong span:nth-child(3){color:#a87526}
+.slogan{font-size:clamp(15px,2.4vw,19px);color:#174e63}.slogan b{display:block;color:#327c6b;font-size:1.22em}
+nav{display:flex;flex-wrap:wrap;gap:10px}
+button,input,select{font:inherit;color:inherit}
+button,.button{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:1px solid #a5bac5;border-radius:14px;padding:10px 16px;background:white;color:var(--ink);font-weight:bold;text-decoration:none;text-align:center}
+button:hover,.button:hover{border-color:var(--blue);background:#edf5f8}button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:4px solid #e5a500;outline-offset:3px}
+.primary{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover{background:#124f66;color:white}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;margin:18px 0}
+.hero{display:flex;align-items:center;gap:24px;background:#f5f0fa;border-color:#e4d9ed}
+.hero img{width:128px;border-radius:20px;flex-shrink:0}.hero h1{font-size:clamp(30px,5vw,42px);margin:0 0 6px}.hero p{margin:0}
+h2{font-size:24px;margin:0 0 12px}h3{font-size:19px;margin:0 0 7px}p{margin:0 0 12px}.small{font-size:14px;color:#476271}
+.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}
+.category{min-width:0;background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.category-head{display:flex;gap:12px;align-items:center;padding:18px;background:var(--tone)}
+.category-head h2{margin:0;font-size:21px}.symbol{font-size:30px;flex-shrink:0}
+.tool-list{padding:8px 18px 18px}.tool{padding:13px 0;border-bottom:1px solid #e7eef1}.tool:last-child{border-bottom:0;padding-bottom:0}
+.tool p{font-size:15px;margin:3px 0 0}.tool strong{font-size:17px}
+.available{padding:15px;margin:10px 0;border:1px solid #d5e5dd;border-radius:14px;background:#f3faf6}
+.available .button{margin-top:12px;width:100%}.future{color:#516672}.coming{font-size:13px;font-weight:bold;color:#536872;margin:10px 0 0}
+#timerView{max-width:920px;margin:auto}.timer-title{text-align:center}.timer-title h1{font-size:clamp(28px,5vw,40px);margin:12px 0 4px}
+.timer-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.timer-main{text-align:center;margin:0}.timer-settings{margin:0}
+.timer-settings h2{font-size:20px}.preset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}.preset button{padding:9px 5px;font-size:16px}.preset button[aria-pressed=true]{background:#e8f3f5;border:2px solid var(--blue);color:#124f66}
+label{display:block;font-size:15px;margin:12px 0 4px;font-weight:600}
+input[type=number],select{width:100%;padding:10px;border:1px solid #a5bac5;border-radius:10px;background:white;min-height:45px}
+.custom{display:grid;grid-template-columns:1fr 1fr;gap:8px}.custom label{margin-top:0}.custom+button{width:100%;margin-top:10px}
+.check{display:flex;align-items:center;gap:10px;font-weight:normal;font-size:15px;cursor:pointer;margin:12px 0}
+.check input{width:21px;height:21px;accent-color:var(--blue);flex-shrink:0}
+.actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:15px 0 2px}
+.clock{width:min(100%,320px);aspect-ratio:1;margin:18px auto 8px;position:relative;display:grid;place-items:center}
+.rim{position:absolute;inset:0;border:2px solid #c6d9df;background:#f7fafb;border-radius:50%;box-shadow:0 4px 12px #163c5010}
+.disc{position:absolute;inset:9%;border-radius:50%;background:conic-gradient(from 0deg, #e6edf0 0deg, #e6edf0 var(--elapsed,0deg), var(--accent) var(--elapsed,0deg),var(--accent) 360deg)}
+.tick{position:absolute;left:calc(50% - 1px);top:3.2%;width:2px;height:3.3%;transform-origin:50% 1418%;background:#78919b;border-radius:3px}
+.tick.major{height:5%;width:3px;transform-origin:50% 936%}
+.center{position:absolute;inset:27%;border-radius:50%;background:white;display:grid;place-content:center;box-shadow:0 1px 5px #163c501b}
+.clock.no-digits .center{inset:47%;box-shadow:none}.clock.no-digits .time{display:none}
+.time{font-size:clamp(29px,6vw,43px);font-weight:bold;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.status{min-height:1.7em;font-weight:bold;font-size:20px;margin-top:8px}.done{color:#236c4b}
+.note{font-size:15px;min-height:1.5em;margin:8px 0 0;color:#425d6d}
+details summary{cursor:pointer;font-weight:bold;font-size:19px;padding:5px 0;min-height:40px}details p,details li{font-size:16px}details ul{padding-left:22px}
+footer{text-align:center;font-size:14px;color:#476271}
+[hidden]{display:none!important}
+#timerView:fullscreen{background:#f2f7fa;max-width:none;width:100%;overflow:auto;padding:24px}#timerView:fullscreen .timer-layout{max-width:920px;margin:auto}
+@media(max-width:750px){.timer-layout,.categories{grid-template-columns:1fr}.timer-settings{max-width:none}.category-head h2{font-size:20px}}
+@media(max-width:480px){header,main{padding:12px}.panel{padding:16px}.hero{gap:12px}.hero img{width:78px}.hero p{font-size:15px}.actions button{flex:1 1 125px}.timer-main{padding:16px}.slogan{font-size:15px}nav .button{font-size:15px}.timer-title p{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html" aria-label="ÉLAN, accueil">
+    <strong aria-hidden="true"><span>É</span><span>L</span><span>A</span><span>N</span></strong>
+    <div class="slogan">Donner à chaque enfant <b>l’élan pour réussir.</b></div>
+  </a>
+  <nav aria-label="Navigation principale">
+    <a class="button" href="index.html">🏠 Accueil</a>
+    <a class="button" href="#outils" id="navTools">🧰 Outils</a>
+  </nav>
+</header>
+<main>
+<section id="homeView">
+  <div class="panel hero">
+    <img src="mascotte.png" alt="La mascotte ÉLAN" onerror="this.hidden=true">
+    <div>
+      <h1>Mes outils</h1>
+      <p>Pour apprendre, s’organiser et gagner en autonomie.</p>
+      <button style="margin-top:12px" id="speakHome">🔊 Écouter</button>
+    </div>
+  </div>
+  <div class="categories">
+    <section class="category" style="--tone:#fff0db">
+      <div class="category-head"><span class="symbol" aria-hidden="true">⏱️</span><h2>Organisation et autonomie</h2></div>
+      <div class="tool-list">
+        <article class="tool available">
+          <h3>Mon minuteur visuel</h3><p>Je vois le temps qu’il me reste.</p>
+          <a class="button primary" href="#minuteur">Utiliser le minuteur →</a>
+        </article>
+        <p class="coming">À venir</p>
+        <article class="tool future"><strong>Mon planning visuel</strong><p>Organiser ma journée avec des images.</p></article>
+        <article class="tool future"><strong>D’abord… Ensuite…</strong><p>Anticiper la prochaine activité.</p></article>
+        <article class="tool future"><strong>Mes routines</strong><p>Suivre les étapes d’une activité du quotidien.</p></article>
+      </div>
+    </section>
+    <section class="category" style="--tone:#d9edfc">
+      <div class="category-head"><span class="symbol" aria-hidden="true">📖</span><h2>Lecture et écriture</h2></div>
+      <div class="tool-list"><p class="coming">À venir</p>
+        <article class="tool future"><strong>Mon adaptateur de textes</strong><p>Personnaliser un texte pour mieux le lire.</p></article>
+        <article class="tool future"><strong>Mon guide de lecture</strong><p>Lire une ligne ou quelques mots à la fois.</p></article>
+        <article class="tool future"><strong>Mes fiches d’écriture</strong><p>Créer des modèles d’écriture personnalisés.</p></article>
+        <article class="tool future"><strong>Mes cartes personnalisées</strong><p>Associer des mots, des images et de l’audio.</p></article>
+      </div>
+    </section>
+    <section class="category" style="--tone:#dcefd9">
+      <div class="category-head"><span class="symbol" aria-hidden="true">🔢</span><h2>Manipulation mathématique</h2></div>
+      <div class="tool-list"><p class="coming">À venir</p>
+        <article class="tool future"><strong>Ma boîte à manipuler</strong><p>Manipuler des jetons, cubes, réglettes et abaques.</p></article>
+        <article class="tool future"><strong>Mon horloge interactive</strong><p>Déplacer les aiguilles et comprendre l’heure.</p></article>
+        <article class="tool future"><strong>Mon porte-monnaie</strong><p>Composer des sommes avec des pièces et des billets.</p></article>
+        <article class="tool future"><strong>Mes tables interactives</strong><p>Explorer les tables d’addition et de multiplication.</p></article>
+      </div>
+    </section>
+    <section class="category" style="--tone:#eee3f7">
+      <div class="category-head"><span class="symbol" aria-hidden="true">💬</span><h2>Communication et émotions</h2></div>
+      <div class="tool-list"><p class="coming">À venir</p>
+        <article class="tool future"><strong>Mon thermomètre des émotions</strong><p>Identifier ce que je ressens.</p></article>
+        <article class="tool future"><strong>Je communique</strong><p>Exprimer mes besoins avec des pictogrammes.</p></article>
+        <article class="tool future"><strong>Mes histoires sociales</strong><p>Préparer une situation nouvelle.</p></article>
+        <article class="tool future"><strong>Ma pause calme</strong><p>Prendre un moment pour me détendre.</p></article>
+      </div>
+    </section>
+  </div>
+  <p class="small" id="homeAudio" role="status"></p>
+</section>
+<section id="timerView" hidden>
+  <a class="button" href="#outils">← Tous les outils</a>
+  <div class="timer-title">
+    <h1>Mon minuteur visuel</h1>
+    <p>Je vois le temps qu’il me reste.</p>
+    <button id="speakTimer">🔊 Écouter la consigne</button>
+  </div>
+  <div class="timer-layout" style="margin-top:20px">
+    <div class="panel timer-main">
+      <div class="clock" id="clock" aria-hidden="true">
+        <div class="rim"></div><div class="disc" id="disc"></div>
+        <div id="ticks"></div><div class="center"><span class="time" id="time">05:00</span></div>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite">Je suis prêt !</div>
+      <div class="actions">
+        <button id="start" class="primary">▶ Démarrer</button>
+        <button id="pause" disabled>Ⅱ Pause</button>
+        <button id="reset">↺ Recommencer</button>
+      </div>
+      <button id="fullscreen" style="margin-top:12px">⛶ Plein écran</button>
+      <button id="speakRemaining" style="margin-top:12px">🔊 Temps restant</button>
+      <p id="audioNote" class="note" role="status"></p>
+    </div>
+    <aside class="panel timer-settings" aria-label="Réglages du minuteur">
+      <h2>Choisir la durée</h2>
+      <div class="preset" id="presets">
+        <button data-seconds="60" aria-pressed="false">1 min</button><button data-seconds="120" aria-pressed="false">2 min</button>
+        <button data-seconds="300" aria-pressed="true">5 min</button><button data-seconds="600" aria-pressed="false">10 min</button>
+        <button data-seconds="900" aria-pressed="false">15 min</button><button data-seconds="1800" aria-pressed="false">30 min</button>
+      </div>
+      <form id="customForm">
+        <div class="custom">
+          <div><label for="minutes">Minutes</label><input id="minutes" type="number" min="0" max="120" step="1" value="5" required></div>
+          <div><label for="seconds">Secondes</label><input id="seconds" type="number" min="0" max="59" step="1" value="0" required></div>
+        </div>
+        <button type="submit">Appliquer</button>
+      </form>
+      <p class="small" id="durationNote" role="status"></p>
+      <h2 style="margin-top:20px">Personnaliser</h2>
+      <label for="color">Couleur du disque</label>
+      <select id="color"><option value="#b94f45">Rouge doux</option><option value="#287f9e">Bleu</option><option value="#327c6b">Vert</option><option value="#7956a4">Violet</option></select>
+      <label class="check"><input id="digits" type="checkbox" checked> Afficher les chiffres</label>
+      <label for="signal">Signal de fin</label>
+      <select id="signal"><option value="none">Sans son</option><option value="tone">Son doux</option><option value="voice">Message vocal</option></select>
+    </aside>
+  </div>
+  <details class="panel">
+    <summary>Conseils aux parents</summary>
+    <p>Le minuteur aide à visualiser le temps et à anticiper la fin d’une activité. Présentez-le d’abord dans un moment calme.</p>
+    <ul>
+      <li><b>Pour une transition :</b> « Encore 5 minutes de jeu, puis nous allons manger. »</li>
+      <li><b>Pour une activité :</b> proposez une durée courte et adaptée, avec une pause si nécessaire.</li>
+      <li><b>Pour attendre :</b> visualisez ensemble le disque qui diminue.</li>
+      <li>Choisissez avec l’enfant la couleur, l’affichage des chiffres et le signal de fin. Désactivez le son s’il le gêne.</li>
+    </ul>
+    <p>Le minuteur est un repère, pas une sanction. Le but est de rassurer l’enfant, non de le mettre sous pression.</p>
+  </details>
+</section>
+</main>
+<footer>Chaque enfant apprend différemment. Chaque progrès compte.</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let total=300000, remaining=total, end=0, interval=null, phase='ready', ctx=null;
+for(let i=0;i<60;i++){let t=document.createElement('span');t.className='tick'+(i%5===0?' major':'');t.style.transform='rotate('+i*6+'deg)';$('ticks').appendChild(t)}
+function tell(message,note='audioNote'){
+  if(!('speechSynthesis' in window)){$(note).textContent='Audio indisponible sur cet appareil.';return}
+  try {
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);u.lang='fr-FR';u.rate=.9;
+    const voices=speechSynthesis.getVoices();const julie=voices.find(v=>v.lang.toLowerCase().startsWith('fr')&&/julie/i.test(v.name));const fr=voices.find(v=>v.lang.toLowerCase().startsWith('fr'));if(julie||fr)u.voice=julie||fr;
+    u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')$(note).textContent='Lecture audio indisponible.'};$(note).textContent='';speechSynthesis.speak(u);
+  }catch(e){$(note).textContent='Lecture audio indisponible.'}
+}
+$('speakHome').onclick=()=>tell('Voici tes outils. Tu peux choisir le minuteur visuel pour voir combien de temps il te reste.','homeAudio');
+$('speakTimer').onclick=()=>tell('Choisis une durée. Appuie sur démarrer. Regarde le disque de couleur. Quand la couleur disparaît, le temps est écoulé.');
+function draw(){
+  const s=Math.ceil(remaining/1000);$('time').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  $('disc').style.setProperty('--elapsed',Math.max(0,Math.min(360,360*(1-remaining/total)))+'deg');
+}
+function stop(){if(interval!==null)clearInterval(interval);interval=null}
+function setPhase(p){phase=p;$('status').classList.toggle('done',p==='done');$('status').textContent={ready:'Je suis prêt !',running:'Le temps passe…',paused:'En pause',done:'✓ Le temps est écoulé !'}[p];$('start').disabled=p==='running';$('start').textContent=p==='paused'?'▶ Reprendre':p==='done'?'▶ Relancer':'▶ Démarrer';$('pause').disabled=p!=='running'}
+function setDuration(s){stop();total=remaining=s*1000;$('minutes').value=Math.floor(s/60);$('seconds').value=s%60;document.querySelectorAll('[data-seconds]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.seconds)===s)));$('durationNote').textContent='';setPhase('ready');draw()}
+function unlockAudio(){if($('signal').value!=='tone')return;try{const A=window.AudioContext||window.webkitAudioContext;if(A){ctx=ctx||new A();ctx.resume().catch(()=>{})}}catch(e){}}
+function finish(){stop();remaining=0;draw();setPhase('done');if($('signal').value==='voice'){tell('Le temps est écoulé !');return}if($('signal').value==='tone'){try{if(!ctx||ctx.state!=='running')throw Error('audio');let o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.type='sine';o.frequency.value=523;g.gain.setValueAtTime(.09,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.8);o.start();o.stop(ctx.currentTime+.8)}catch(e){$('audioNote').textContent='Le signal sonore n’a pas pu être joué.'}}}
+function tick(){remaining=Math.max(0,end-Date.now());draw();if(remaining===0)finish()}
+$('start').onclick=()=>{if(phase==='running')return;if(phase==='done')remaining=total;unlockAudio();end=Date.now()+remaining;setPhase('running');draw();interval=setInterval(tick,100)};
+$('pause').onclick=()=>{if(phase!=='running')return;remaining=Math.max(0,end-Date.now());if(!remaining){finish();return}stop();setPhase('paused');draw()};
+$('reset').onclick=()=>{stop();remaining=total;setPhase('ready');draw()};
+$('presets').querySelectorAll('button').forEach(b=>b.onclick=()=>setDuration(Number(b.dataset.seconds)));
+$('customForm').onsubmit=e=>{e.preventDefault();const s=60*Number($('minutes').value)+Number($('seconds').value);if(!Number.isInteger(s)||s<1||s>7200){$('durationNote').textContent='Choisis une durée entre 1 seconde et 120 minutes.';return}setDuration(s)};
+$('digits').onchange=()=>{$('clock').classList.toggle('no-digits',!$('digits').checked);save()};
+$('color').onchange=()=>{$('disc').style.setProperty('--accent',$('color').value);save()};
+$('signal').onchange=()=>{unlockAudio();save()};
+$('speakRemaining').onclick=()=>{const s=Math.ceil(remaining/1000),m=Math.floor(s/60),r=s%60;tell(s===0?'Le temps est écoulé !':'Il reste '+(m?m+' minute'+(m>1?'s':''):'')+(m&&r?' et ':'')+(r?r+' seconde'+(r>1?'s':''):'')+'.')};
+function save(){try{localStorage.setItem('elan-minuteur-options',JSON.stringify({color:$('color').value,digits:$('digits').checked,signal:$('signal').value}))}catch(e){}}
+try{const o=JSON.parse(localStorage.getItem('elan-minuteur-options')||'{}');if([...$('color').options].some(x=>x.value===o.color))$('color').value=o.color;if(typeof o.digits==='boolean')$('digits').checked=o.digits;if([...$('signal').options].some(x=>x.value===o.signal))$('signal').value=o.signal}catch(e){}
+$('disc').style.setProperty('--accent',$('color').value);$('clock').classList.toggle('no-digits',!$('digits').checked);
+$('fullscreen').hidden=!$('timerView').requestFullscreen;
+$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('timerView').requestFullscreen()}catch(e){$('audioNote').textContent='Plein écran indisponible sur cet appareil.'}};
+document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'⛶ Quitter le plein écran':'⛶ Plein écran'});
+function route(){const timer=location.hash==='#minuteur';$('homeView').hidden=timer;$('timerView').hidden=!timer;document.title=timer?'ÉLAN – Mon minuteur visuel':'ÉLAN – Outils';if(!timer&&phase==='running')$('pause').click();if(!timer&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);draw();route();
+</script>
+</body>
+</html>
