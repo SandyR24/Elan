@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÉLAN – Tables de multiplication</title>
+<style>
+@font-face{font-family:OpenDyslexic;src:local("OpenDyslexic"),url("OpenDyslexic-Regular.otf") format("opentype"),url("OpenDyslexicAlta-Regular.otf") format("opentype");font-display:swap}
+:root{--ink:#173c50;--muted:#526a76;--paper:#f2f7fa;--card:#fff;--line:#cbdce4;--blue:#176785;--teal:#327c6b;--active:#176785;--selected:#e0f0e5;--light:#e5f3f8;--hint:#e8f4f6;--ok:#d9efdb;--ok-ink:#14603b;--bad:#fae3e1;--bad-ink:#942c29;--focus:#ce8b00;--font:Verdana,Arial,sans-serif;--size:18px;--calc-size:52px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:var(--size)/1.5 var(--font);overflow-wrap:anywhere}
+body[data-theme="yellow"]{--paper:#fff4d9;--card:#fffaf0;--hint:#ffecc1}
+body[data-theme="high"]{--paper:#fff;--card:#fff;--ink:#111;--muted:#222;--line:#333;--blue:#085275;--active:#085275;--hint:#e5eff5}
+body[data-theme="dark"]{--paper:#14181b;--card:#20282c;--ink:#f6fafb;--muted:#cfdbde;--line:#64777f;--blue:#9ed9ed;--teal:#a9e3ca;--active:#226882;--selected:#234e44;--light:#253e4b;--hint:#283f49;--ok:#194a33;--ok-ink:#c1f5d2;--bad:#542a2b;--bad-ink:#ffceca;--focus:#ffcc62}
+[hidden]{display:none!important}header,main,footer{max-width:1120px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand{font-size:clamp(34px,5vw,50px);font-weight:900;letter-spacing:4px;line-height:1.15;text-decoration:none}.brand span:nth-child(1),.brand span:nth-child(4){color:#287f9e}.brand span:nth-child(2){color:#327c6b}.brand span:nth-child(3){color:#a87526}body[data-theme="dark"] .brand span{color:var(--blue)}.brand-caption{color:var(--muted);font-size:.83em}
+.header-actions,.actions,.pills,.form-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.header-actions{justify-content:flex-end}
+button,a.button,select,input{font:inherit;color:inherit}button,a.button,select{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 15px}button,a.button{cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.25;text-align:center}button:hover,a.button:hover{border-color:var(--blue)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button:disabled{opacity:.55;cursor:not-allowed}button.primary,a.primary{background:var(--active);color:#fff;border-color:var(--active);font-weight:700}button[aria-pressed="true"]{background:var(--active);color:#fff;border-color:var(--active);font-weight:700}.pills button{min-width:50px}
+main{padding-top:22px;min-height:65vh}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,36px);line-height:1.24}h2{font-size:1.35em;line-height:1.3}h3{font-size:1.1em;line-height:1.35}p:last-child{margin-bottom:0}.muted{color:var(--muted)}.small{font-size:.85em}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:16px}.hero{display:flex;align-items:center;justify-content:space-between;gap:22px;background:var(--light)}.hero img{width:125px;height:auto;max-height:140px;object-fit:contain;flex-shrink:0}body.teen .hero img{display:none}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.tile{border:1px solid var(--line);background:var(--card);border-radius:20px;min-height:220px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.tile .symbol{font-weight:800;font-size:1.8em;line-height:1.3;letter-spacing:1px;color:var(--blue);background:var(--light);padding:8px 14px;border-radius:12px}.tile:nth-child(2) .symbol{background:var(--selected);color:var(--teal)}.tile:nth-child(3) .symbol{background:var(--hint)}.tile button{margin-top:auto;width:100%}.tile h2{margin-bottom:0}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;margin-bottom:9px;padding:0}.radio-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}.radio-options label{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:var(--card)}.radio-options label:has(input:checked){background:var(--selected);border-color:var(--teal);font-weight:700}.radio-options input{flex-shrink:0}input[type=radio],input[type=checkbox]{accent-color:var(--active);width:20px;height:20px;margin-top:3px}
+.settings-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.settings-grid label{display:grid;gap:6px;align-content:start}.settings-grid select{width:100%;min-width:0}.settings-grid .check{display:flex;align-items:center;gap:8px}.settings-grid input[type=checkbox]{flex-shrink:0}
+.statusbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}progress{width:100%;height:13px;accent-color:var(--teal);border-radius:10px}progress.time{accent-color:var(--blue);height:9px;margin-top:8px}
+.exercise{max-width:780px;margin:0 auto 16px}.exercise .prompt{font-size:var(--calc-size);font-weight:800;line-height:1.28;margin:20px 0;text-align:center;word-break:normal;font-variant-numeric:tabular-nums}.exercise .equation{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font-size:calc(var(--size)*1.6);font-weight:700}.exercise input.answer{width:3.4em;min-height:56px;font-size:calc(var(--size)*1.6);text-align:center;border:2px solid var(--blue);border-radius:12px;background:var(--hint);padding:8px;color:var(--ink);font-weight:700}.exercise .answer.large{width:4.7em;font-size:calc(var(--size)*2)}.exercise .form-actions{justify-content:center;margin-top:18px}.exercise form{margin-top:12px}.exercise .pair-list{display:grid;gap:12px}.feedback{border-radius:13px;padding:12px 16px;margin-top:15px;border:1px solid var(--line);font-weight:700}.feedback.good{background:var(--ok);color:var(--ok-ink);border-color:var(--ok-ink)}.feedback.bad{background:var(--bad);color:var(--bad-ink);border-color:var(--bad-ink)}.feedback.neutral{background:var(--hint)}
+.table-wrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:12px;max-height:70vh}.pyth{border-collapse:separate;border-spacing:0;min-width:640px;width:100%;table-layout:fixed;text-align:center;font-size:.95em}.pyth td,.pyth th{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px;height:54px}.pyth th{background:var(--selected);font-weight:800;position:sticky;z-index:2;top:0}.pyth tbody th{left:0;z-index:1}.pyth thead th:first-child{left:0;z-index:3}.pyth td{background:var(--card)}.pyth td.blank{background:var(--hint)}.pyth td.mirror{background:var(--light);color:var(--muted)}.pyth input{width:100%;max-width:100%;text-align:center;border:1.5px solid var(--blue);background:var(--card);color:var(--ink);border-radius:8px;min-height:40px;padding:3px;font-weight:700}.pyth td.good,.pyth td.good input{background:var(--ok);color:var(--ok-ink);border-color:var(--ok-ink)}.pyth td.bad,.pyth td.bad input{background:var(--bad);color:var(--bad-ink);border-color:var(--bad-ink)}.pyth input:focus-visible{outline-offset:0}.pyth .cell-mark{font-size:.72em;display:block;line-height:1;min-height:.8em}.pyth td.mirror span:first-child{display:block;font-weight:700}.pyth .diag{font-weight:700}.legend{display:flex;flex-wrap:wrap;gap:15px;margin:10px 0;font-size:.83em}.swatch{display:inline-block;width:15px;height:15px;border:1px solid var(--line);border-radius:3px;vertical-align:middle;margin-right:5px}.swatch.blank{background:var(--hint)}.swatch.mirror{background:var(--light)}
+.recap{border-collapse:collapse;width:100%;text-align:left}.recap th,.recap td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.recap th{background:var(--selected)}.recap .good{color:var(--ok-ink);font-weight:700}.recap .bad{color:var(--bad-ink);font-weight:700}.score{font-size:2em;font-weight:800;color:var(--teal)}.num{width:5em;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px}.route{margin-bottom:12px}.spaced{margin-top:15px}footer{color:var(--muted);font-size:.82em;text-align:center}
+@media(max-width:720px){header,main,footer{padding:12px}.tiles{grid-template-columns:1fr}.tile{min-height:0}.tile .symbol{font-size:1.5em}.tile button{width:auto}.hero{gap:10px}.hero img{width:80px}.panel{padding:16px}.header-actions{justify-content:flex-start}.pyth{min-width:calc(10 * max(58px, 3.1em))}.recap th,.recap td{padding:8px}.exercise .prompt{font-size:min(var(--calc-size),12vw)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div><a class="brand" href="index.html" aria-label="ÉLAN, accueil"><span>É</span><span>L</span><span>A</span><span>N</span></a><div class="brand-caption">Mathématiques · Cycles 2 et 3</div></div>
+  <nav class="header-actions" aria-label="Navigation">
+    <a class="button" id="maths-back" href="maths.html">← Maths</a>
+    <button id="settings-toggle" aria-expanded="false" aria-controls="settings">⚙ Mes réglages</button>
+  </nav>
+</header>
+<main>
+<section id="settings" class="panel" hidden>
+  <h2>Mon confort de lecture</h2>
+  <div class="settings-grid">
+    <label>Police <select id="font"><option>Verdana</option><option>Arial</option><option>Comic Sans MS</option><option>Tahoma</option><option>OpenDyslexic</option></select></label>
+    <label>Taille du texte <select id="size"><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option><option value="22">22 px</option><option value="24">24 px</option><option value="26">26 px</option><option value="28">28 px</option><option value="30">30 px</option></select></label>
+    <label>Contraste et fond <select id="theme"><option value="normal">Normal</option><option value="yellow">Fond jaune / crème</option><option value="high">Contraste renforcé</option><option value="dark">Écran noir</option></select></label>
+    <label>Vitesse audio <select id="rate"><option value="1">Normale</option><option value="0.75">Lente</option></select></label>
+    <label>Présentation <select id="age"><option value="child">Enfant</option><option value="teen">Adolescent</option></select></label>
+    <label class="check"><input type="checkbox" id="autoAudio"> Lecture automatique des questions</label>
+  </div>
+  <p id="font-note" class="small muted" role="status" hidden></p>
+  <p id="audio-note" class="small muted" role="status" hidden></p>
+  <div class="actions spaced"><button id="audio-test">🔊 Tester l'audio</button><button id="settings-close">Fermer</button></div>
+</section>
+<div id="app"></div>
+</main>
+<footer>Chaque enfant apprend différemment. Chaque progrès compte.</footer>
+<noscript><p>Active JavaScript dans ton navigateur pour utiliser l'atelier.</p></noscript>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const app=$('app');
+const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const tables=range(2,10);
+const cycle=new URLSearchParams(location.search).get('cycle');
+if(cycle==='2'||cycle==='3') {
+ $('maths-back').href='maths.html?cycle='+cycle;
+ document.querySelector('.brand-caption').textContent='Mathématiques · Cycle '+cycle;
+}
+let general={}, local={};
+try{general=JSON.parse(localStorage.getItem('elan-settings')||'{}')||{};local=JSON.parse(localStorage.getItem('elan-tables-settings')||'{}')||{}}catch{}
+const defaultSize=Number(general.size);
+const settings={
+ font:local.font||general.font||'Verdana',
+ size:local.size||((defaultSize>=16&&defaultSize<=30)?String(defaultSize):'18'),
+ theme:local.theme||(general.contrast==='dark'?'dark':general.contrast==='high'?'high':['#fff4d9','#fff08a'].includes(general.paper)?'yellow':'normal'),
+ rate:local.rate||general.rate||'1',
+ age:local.age||general.age||'child',
+ autoAudio:local.autoAudio===undefined?true:!!local.autoAudio
+};
+const settingIds=['font','size','theme','rate','age','autoAudio'];
+let speechToken=0;
+function cancelSpeech(){
+ speechToken++;
+ try{if('speechSynthesis' in window) speechSynthesis.cancel()}catch{}
+}
+function speak(text,done){
+ cancelSpeech();
+ const token=speechToken;
+ let completed=false, fallback;
+ const finish=(failed=false)=>{
+   if(completed)return;
+   completed=true;clearTimeout(fallback);
+   if(token!==speechToken)return;
+   if(failed){$('audio-note').hidden=false;$('audio-note').textContent="La lecture audio n'est pas disponible sur cet appareil."; const n=$('live-audio');if(n)n.textContent=$('audio-note').textContent}
+   if(done)done();
+ };
+ if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined'){finish(true);return}
+ try{
+   const u=new SpeechSynthesisUtterance(text);u.lang='fr-FR';u.rate=Number(settings.rate)||1;
+   const voices=speechSynthesis.getVoices();
+   const voice=voices.find(v=>v.lang.toLowerCase().startsWith('fr')&&/julie/i.test(v.name))||voices.find(v=>v.lang.toLowerCase().startsWith('fr'));
+   if(voice)u.voice=voice;
+   u.onend=()=>finish();u.onerror=()=>finish(true);
+   fallback=setTimeout(()=>{if(token===speechToken){try{speechSynthesis.cancel()}catch{}finish(true)}},Math.max(5000,Math.min(16000,text.length*190)));
+   speechSynthesis.speak(u);
+ }catch{finish(true)}
+}
+function applySettings(){
+ settingIds.forEach(id=>{const el=$(id);if(el.type==='checkbox')settings[id]=el.checked;else settings[id]=el.value});
+ document.body.dataset.theme=settings.theme;
+ document.body.classList.toggle('teen',settings.age==='teen');
+ const font=settings.font==='OpenDyslexic'?'OpenDyslexic, Verdana, Arial, sans-serif':'"'+settings.font+'", Arial, sans-serif';
+ document.documentElement.style.setProperty('--font',font);
+ document.documentElement.style.setProperty('--size',settings.size+'px');
+ document.documentElement.style.setProperty('--calc-size', Math.max(44,Math.round(Number(settings.size)*2.65))+'px');
+ $('font-note').hidden=true;
+ if(settings.font==='OpenDyslexic'&&document.fonts){
+   document.fonts.load('18px OpenDyslexic').catch(()=>{if(settings.font==='OpenDyslexic'){$('font-note').textContent="Pour utiliser OpenDyslexic, ajoute le fichier OpenDyslexic-Regular.otf au même dossier. Verdana est utilisée en attendant.";$('font-note').hidden=false}});
+ }
+ try{localStorage.setItem('elan-tables-settings',JSON.stringify(settings))}catch{}
+}
+settingIds.forEach(id=>{const el=$(id);if(el.type==='checkbox')el.checked=settings[id];else{el.value=settings[id];if(!el.value)el.selectedIndex=0}el.addEventListener('change',applySettings)});
+applySettings();
+function toggleSettings(open){$('settings').hidden=!open;$('settings-toggle').setAttribute('aria-expanded',String(open))}
+$('settings-toggle').onclick=()=>toggleSettings($('settings').hidden);
+$('settings-close').onclick=()=>{toggleSettings(false);$('settings-toggle').focus()};
+$('audio-test').onclick=()=>speak("Bonjour ! Tu peux apprendre tes tables de multiplication à ton rythme.");
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const audioButton=(id='listen')=>'<button type="button" id="'+id+'">🔊 Écouter</button>';
+function listenTo(text,id='listen') {const el=$(id);if(el)el.onclick=()=>speak(text)}
+let route='home', phase='home', quiz=null, timer=null, grid=null;
+const cfg={
+ defi:{tables:[...tables],count:10,time:null},
+ inverse:{tables:[...tables],count:10,time:null,mode:'classique'},
+ pythagore:{mode:'random',count:10,table:6}
+};
+const descriptions={
+ defi:['Défi tables','Calcule le résultat de chaque multiplication.'],
+ pythagore:['Table de Pythagore','Complète les cases vides de la table de multiplication.'],
+ inverse:['Tables inversées','Retrouve les facteurs ou le quotient.']
+};
+const inverseModes={
+ classique:['Retrouve la multiplication','Trouve deux nombres de 2 à 10 dont le produit est le nombre affiché.'],
+ tousCouples:['Toutes les décompositions','Trouve toutes les multiplications possibles, avec des facteurs de 2 à 10.'],
+ facteur:['Facteur manquant','Trouve le nombre manquant dans la multiplication.'],
+ divisions:['Divisions','Calcule le résultat de la division.']
+};
+const gridModes={
+ random:'Cases au hasard',table:'Une table',diagonal:'Diagonale des carrés',mirror:'Miroir',minimal:'Les 6 cases à mémoriser'
+};
+const knownRoutes={'/':'home','/defi':'defi','/pythagore':'pythagore','/inverse':'inverse'};
+function clearTimer(){if(timer!==null){clearInterval(timer);timer=null}}
+function cleanActivity(){clearTimer();cancelSpeech();quiz=null;grid=null}
+function goto(which){
+ const hash=which==='home'?'#/':'#/'+which;
+ if(location.hash===hash)openRoute();else location.hash=hash;
+}
+function openRoute(){
+ cleanActivity();
+ route=cycle==='2'?'defi':knownRoutes[location.hash.slice(1)]||'home';
+ phase=route==='home'?'home':'setup';
+ if(route==='home')renderHome();else if(route==='pythagore')renderGridSetup();else renderQuizSetup();
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',openRoute);
+function heading(title,descr){
+ return (cycle==='2'?'':'<div class="route"><button type="button" id="workshop-back">← Atelier des tables</button></div>')+'<h1>'+esc(title)+'</h1>'+(descr?'<p class="muted">'+esc(descr)+'</p>':'');
+}
+function backButton(){const b=$('workshop-back');if(b)b.onclick=()=>goto('home')}
+function renderHome(){
+ app.innerHTML='<section class="panel hero"><div><h1>Tables de multiplication</h1><p>Entraîne-toi à ton rythme. Choisis une activité.</p>'+audioButton()+'</div><img src="mascotte.png" alt="La mascotte ÉLAN" id="mascot"></section><div class="tiles">'+
+ '<article class="tile"><span class="symbol" aria-hidden="true">6 × 4</span><h2>Défi tables</h2><p>Choisis tes tables et calcule les produits.</p><button class="primary" data-go="defi">Commencer</button></article>'+
+ '<article class="tile"><span class="symbol" aria-hidden="true">× ▦</span><h2>Table de Pythagore</h2><p>Complète le tableau et découvre ses régularités.</p><button class="primary" data-go="pythagore">Commencer</button></article>'+
+ '<article class="tile"><span class="symbol" aria-hidden="true">24 = ? × ?</span><h2>Tables inversées</h2><p>Retrouve les facteurs, les décompositions et les divisions.</p><button class="primary" data-go="inverse">Commencer</button></article></div>';
+ const image=$('mascot');image.onerror=()=>image.hidden=true;if(image.complete&&!image.naturalWidth)image.hidden=true;
+ listenTo("Choisis une activité. Défi tables : calcule les produits. Table de Pythagore : complète le tableau. Tables inversées : retrouve les facteurs et les divisions.");
+ app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>goto(b.dataset.go));
+}
+const pill=(v,label,active,group)=>'<button type="button" data-group="'+group+'" data-value="'+v+'" aria-pressed="'+(!!active)+'">'+esc(label)+'</button>';
+function tablesPanel(c){return '<fieldset><legend>Tables à travailler</legend><div class="pills">'+tables.map(t=>pill(t,t,c.tables.includes(t),'tables')).join('')+'</div><div class="actions spaced"><button type="button" id="all-tables">Toutes les tables</button></div><p id="table-note" class="small muted spaced" role="status">Choisis au moins une table.</p></fieldset>'}
+function renderQuizSetup(){
+ phase='setup';const c=cfg[route];const inverse=route==='inverse';
+ const modes=inverse?'<fieldset><legend>Type de défi</legend><div class="radio-options">'+Object.entries(inverseModes).map(([m,[label]])=>'<label><input type="radio" name="inverse-mode" value="'+m+'" '+(c.mode===m?'checked':'')+'>'+esc(label)+'</label>').join('')+'</div><p class="small muted spaced" id="inverse-tip">'+esc(inverseModes[c.mode][1])+'</p></fieldset>':'';
+ const chooseTables=!inverse||['facteur','divisions'].includes(c.mode);
+ const timeOptions=inverse?[null,15,20,30]:[null,3,5,10,15,30];
+ app.innerHTML=heading(...descriptions[route])+'<section class="panel"><div class="actions">'+audioButton()+'</div><div class="spaced">'+modes+(chooseTables?tablesPanel(c):'')+
+ '<fieldset><legend>Nombre de questions</legend><div class="pills">'+[5,10,15,20].map(n=>pill(n,n,c.count===n,'count')).join('')+'</div></fieldset>'+
+ '<fieldset><legend>Temps par question</legend><div class="pills">'+timeOptions.map(n=>pill(n===null?'none':n,n===null?'Sans chrono':n+' s',c.time===n,'time')).join('')+'</div><p class="small muted spaced">Sans chrono, prends tout le temps dont tu as besoin.</p></fieldset>'+
+ '<button class="primary" id="start-quiz">Commencer le défi</button></div></section>';
+ backButton();listenTo(inverse?inverseModes[c.mode][1]+" Choisis le nombre de questions et si tu veux un chronomètre.":descriptions[route][1]+" Choisis tes tables, le nombre de questions et si tu veux un chronomètre.");
+ app.querySelectorAll('[name="inverse-mode"]').forEach(r=>r.onchange=()=>{c.mode=r.value;renderQuizSetup();app.querySelector('[name="inverse-mode"]:checked').focus()});
+ app.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{
+  const group=b.dataset.group,v=b.dataset.value,n=Number(v);
+  if(group==='tables'){
+   if(c.tables.includes(n)){if(c.tables.length===1){$('table-note').textContent="Garde au moins une table sélectionnée.";return}c.tables=c.tables.filter(t=>t!==n)}else c.tables=[...c.tables,n].sort((a,b)=>a-b);
+   $('table-note').textContent='Tables sélectionnées : '+c.tables.join(', ')+'.';
+   b.setAttribute('aria-pressed',String(c.tables.includes(n)));
+  }else{c[group]=v==='none'?null:n;app.querySelectorAll('[data-group="'+group+'"]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)))}
+ });
+ if($('all-tables'))$('all-tables').onclick=()=>{c.tables=[...tables];app.querySelectorAll('[data-group="tables"]').forEach(b=>b.setAttribute('aria-pressed','true'));$('table-note').textContent='Toutes les tables sont sélectionnées.'};
+ $('start-quiz').onclick=()=>startQuiz();
+}
+function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function factorPairs(p){const a=[];for(const x of tables)for(const y of tables)if(x<=y&&x*y===p)a.push([x,y]);return a}
+function poolFor(which,c){
+ if(which==='defi')return (c.tables.length?c.tables:[2]).flatMap(a=>tables.map(b=>({kind:'defi',a,b,product:a*b})));
+ if(c.mode==='classique'||c.mode==='tousCouples'){
+   const products=[...new Set(tables.flatMap(a=>tables.map(b=>a*b)))];
+   return products.map(product=>({kind:c.mode==='classique'?'classic':'pairs',product,pairs:factorPairs(product)})).filter(q=>q.kind!=='pairs'||q.pairs.length>=2);
+ }
+ const selected=c.tables.length?c.tables:[2];
+ if(c.mode==='divisions')return selected.flatMap(divisor=>tables.map(quotient=>({kind:'div',dividend:divisor*quotient,divisor,quotient})));
+ return selected.flatMap(known=>tables.flatMap(factor=>['a','b'].map(pos=>({kind:'missing',known,product:known*factor,factor,pos}))));
+}
+function makeQuestions(pool,count){
+ const list=[];while(list.length<count){let group=shuffle(pool);if(list.length&&group.length>1&&JSON.stringify(group[0])===JSON.stringify(list.at(-1)))[group[0],group[1]]=[group[1],group[0]];list.push(...group.slice(0,count-list.length))}return list;
+}
+function startQuiz(replay){
+ clearTimer();cancelSpeech();
+ const c=cfg[route];
+ const list=replay||makeQuestions(poolFor(route,c),c.count);
+ if(!list.length){renderQuizSetup();return}
+ quiz={questions:list,index:0,answers:[],time:c.time,locked:false,deadline:null,remaining:null,serial:0};
+ phase='playing';renderQuestion();
+}
+function questionText(q){
+ if(q.kind==='defi')return q.a+' × '+q.b+' = ?';
+ if(q.kind==='classic'||q.kind==='pairs')return q.product+' = ? × ?'+(q.kind==='pairs'?' (toutes les décompositions)':'');
+ if(q.kind==='missing')return q.product+' = '+(q.pos==='a'?'? × '+q.known:q.known+' × ?');
+ return q.dividend+' ÷ '+q.divisor+' = ?';
+}
+function spokenQuestion(q){
+ if(q.kind==='defi')return 'Combien font '+q.a+' fois '+q.b+' ?';
+ if(q.kind==='classic')return 'Quels deux nombres multipliés donnent '+q.product+' ?';
+ if(q.kind==='pairs')return 'Trouve les '+q.pairs.length+' multiplications qui donnent '+q.product+'.';
+ if(q.kind==='missing')return q.pos==='a'?'Quel nombre multiplié par '+q.known+' donne '+q.product+' ?':q.known+' multiplié par quel nombre donne '+q.product+' ?';
+ return 'Combien font '+q.dividend+' divisé par '+q.divisor+' ?';
+}
+function answerInput(label,large=false){return '<input class="answer'+(large?' large':'')+'" type="text" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" autocomplete="off" spellcheck="false" aria-label="'+esc(label)+'">'}
+function renderQuestion(){
+ clearTimer();cancelSpeech();
+ const s=quiz,q=s.questions[s.index];s.locked=false;s.deadline=null;s.remaining=s.time;s.serial++;
+ const serial=s.serial;
+ let body='';
+ if(q.kind==='classic'||q.kind==='pairs'){
+  const count=q.kind==='classic'?1:q.pairs.length;
+  body='<div class="prompt">'+q.product+' =</div><div class="pair-list">'+Array.from({length:count},(_,i)=>'<div class="equation">'+answerInput('Premier facteur'+(count>1?' de la multiplication '+(i+1):''))+'<span>×</span>'+answerInput('Deuxième facteur'+(count>1?' de la multiplication '+(i+1):''))+'</div>').join('')+'</div><p class="small muted spaced" style="text-align:center">L’ordre des facteurs n’a pas d’importance.'+(count>1?' Écris chaque multiplication une seule fois.':'')+'</p>';
+ }else if(q.kind==='missing'){
+  body='<div class="prompt">'+q.product+' =</div><div class="equation">'+(q.pos==='a'?answerInput('Facteur manquant')+' × '+q.known:q.known+' × '+answerInput('Facteur manquant'))+'</div>';
+ }else{body='<div class="prompt">'+esc(questionText(q))+'</div><div class="equation">'+answerInput('Ta réponse',true)+'</div>'}
+ app.innerHTML=heading(descriptions[route][0],'')+'<div class="exercise"><section class="panel"><div class="statusbar"><strong>Question '+(s.index+1)+' / '+s.questions.length+'</strong><span id="time-text">'+(s.time===null?'Sans chrono':s.time+' s')+'</span></div><progress aria-label="Progression du défi" max="'+s.questions.length+'" value="'+s.index+'"></progress>'+(s.time===null?'':'<progress class="time" aria-label="Temps restant" id="time-progress" value="'+s.time+'" max="'+s.time+'"></progress>')+'</section>'+
+ '<section class="panel"><div class="actions">'+audioButton()+'</div><form id="answer-form" novalidate>'+body+'<div class="actions form-actions"><button class="primary" type="submit" id="validate">Valider</button><button type="button" id="skip">Passer</button></div></form><p id="live-audio" class="small muted" role="status"></p><div id="feedback" role="status" hidden></div><div class="actions spaced"><button id="next" class="primary" hidden>'+(s.index===s.questions.length-1?'Voir mes résultats':'Question suivante →')+'</button></div></section></div>';
+ backButton();const inputs=[...app.querySelectorAll('.answer')];inputs.forEach(el=>el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(0,3);if($('feedback').classList.contains('neutral'))$('feedback').hidden=true}));
+ $('answer-form').onsubmit=e=>{e.preventDefault();submitQuestion(false,false)};
+ $('skip').onclick=()=>submitQuestion(false,true);
+ $('next').onclick=advance;
+ function startClock(){
+  if(quiz!==s||s.serial!==serial||s.locked||s.time===null||s.deadline!==null)return;
+  s.deadline=performance.now()+s.time*1000;
+  timer=setInterval(()=>{
+   if(quiz!==s||s.serial!==serial||s.locked){clearTimer();return}
+   const seconds=Math.max(0,(s.deadline-performance.now())/1000);
+   s.remaining=seconds;$('time-text').textContent=Math.ceil(seconds)+' s';$('time-progress').value=seconds;
+   if(seconds<=0)submitQuestion(true,false);
+  },100);
+ }
+ $('listen').onclick=()=>{
+  if(s.locked){speak($('feedback').textContent);return}
+  // Relire la question ne réinitialise pas un chronomètre déjà lancé.
+  speak(spokenQuestion(q),startClock);
+ };
+ inputs[0]?.focus({preventScroll:true});
+ if(settings.autoAudio){
+   speak(spokenQuestion(q),startClock);
+   // A cancelled or unsupported voice cannot leave a timed question stuck.
+   setTimeout(startClock,Math.max(5000,Math.min(16000,spokenQuestion(q).length*190)));
+ }else startClock();
+}
+function composeCorrection(q){
+ if(q.kind==='defi')return String(q.product);
+ if(q.kind==='classic'||q.kind==='pairs')return q.pairs.map(([a,b])=>a+' × '+b).join(' ; ');
+ if(q.kind==='missing')return String(q.factor);
+ return String(q.quotient);
+}
+function evaluate(q,raw){
+ const n=raw.map(x=>Number(x));
+ if(q.kind==='defi')return n[0]===q.product;
+ if(q.kind==='missing')return n[0]===q.factor;
+ if(q.kind==='div')return n[0]===q.quotient;
+ const factors=n.every(x=>Number.isInteger(x)&&x>=2&&x<=10);
+ if(!factors)return false;
+ if(q.kind==='classic')return n[0]*n[1]===q.product;
+ const keys=[];for(let i=0;i<n.length;i+=2)keys.push([Math.min(n[i],n[i+1]),Math.max(n[i],n[i+1])].join('x'));
+ const expected=q.pairs.map(p=>p.join('x'));return keys.length===expected.length&&new Set(keys).size===expected.length&&expected.every(k=>keys.includes(k));
+}
+function formatAnswer(q,raw){if(!raw.some(x=>x!==''))return '—';if(q.kind==='classic'||q.kind==='pairs'){const p=[];for(let i=0;i<raw.length;i+=2)p.push((raw[i]||'?')+' × '+(raw[i+1]||'?'));return p.join(' ; ')}return raw[0]||'—'}
+function submitQuestion(timeout=false,skip=false){
+ const s=quiz;if(!s||s.locked||phase!=='playing')return;
+ if(!skip&&!timeout&&s.deadline!==null&&performance.now()>=s.deadline)timeout=true;
+ const q=s.questions[s.index],inputs=[...app.querySelectorAll('.answer')],raw=inputs.map(el=>el.value.trim());
+ if(!timeout&&!skip&&raw.some(v=>!/^\d{1,3}$/.test(v))){
+  const f=$('feedback');f.hidden=false;f.className='feedback neutral';f.textContent='Complète toutes les cases avant de valider.';inputs[raw.findIndex(v=>!/^\d{1,3}$/.test(v))]?.focus();return;
+ }
+ s.locked=true;clearTimer();cancelSpeech();
+ const correct=!timeout&&!skip&&evaluate(q,raw);
+ const correction=composeCorrection(q);
+ s.answers.push({q,question:questionText(q),answer:formatAnswer(q,raw),correction,correct,timeout,skip});
+ inputs.forEach(el=>el.readOnly=true);$('validate').disabled=true;$('skip').disabled=true;
+ const f=$('feedback');f.hidden=false;f.className='feedback '+(correct?'good':'bad');
+ const message=correct?'Bravo, c’est juste !':timeout?'Temps écoulé.':skip?'Question passée.':'Pas tout à fait.';
+ f.textContent=message+(correct?'':' '+(q.kind==='classic'?'Réponses possibles : ':'Correction : ')+correction+'.');
+ $('next').hidden=false;$('next').focus({preventScroll:true});
+ if(settings.autoAudio)speak(correct?'Bravo, c’est juste !':message+' '+(q.kind==='defi'?q.a+' fois '+q.b+' égale '+q.product:q.kind==='classic'||q.kind==='pairs'?'Les multiplications possibles sont '+q.pairs.map(([a,b])=>a+' fois '+b).join(', ou '):'La réponse est '+correction));
+}
+function advance(){
+ const s=quiz;if(!s||!s.locked||phase!=='playing')return;cancelSpeech();if(s.index+1===s.questions.length){renderResults();return}s.index++;renderQuestion();
+}
+function renderResults(){
+ phase='results';clearTimer();cancelSpeech();
+ const s=quiz,good=s.answers.filter(a=>a.correct).length,wrong=s.answers.filter(a=>!a.correct);
+ app.innerHTML=heading(descriptions[route][0],'Bilan du défi')+'<section class="panel"><h2>Mon résultat</h2><p class="score">'+good+' / '+s.answers.length+'</p><p>'+(wrong.length?'Tu peux revoir les calculs qui t’ont posé problème.':'Bravo ! Toutes les réponses sont correctes.')+'</p><div class="actions">'+audioButton()+'<button class="primary" id="replay">Rejouer</button>'+(wrong.length?'<button id="retry">Revoir mes erreurs</button>':'')+'<button id="new-settings">Changer les réglages</button></div></section><section class="panel"><h2>Mes réponses</h2><div class="table-wrap"><table class="recap"><thead><tr><th>Question</th><th>Ta réponse</th><th>Correction</th><th>Résultat</th></tr></thead><tbody>'+s.answers.map(a=>'<tr><td>'+esc(a.question)+'</td><td>'+esc(a.answer)+'</td><td>'+esc(a.correction)+'</td><td class="'+(a.correct?'good':'bad')+'">'+(a.correct?'✓ Juste':a.timeout?'Temps écoulé':a.skip?'Passée':'À revoir')+'</td></tr>').join('')+'</tbody></table></div></section>';
+ backButton();listenTo('Tu as réussi '+good+' questions sur '+s.answers.length+'. '+(wrong.length?'Tu peux revoir tes erreurs.':'Bravo !'));
+ $('replay').onclick=()=>startQuiz();if($('retry'))$('retry').onclick=()=>startQuiz(wrong.map(a=>a.q));$('new-settings').onclick=()=>{cleanActivity();renderQuizSetup()};
+}
+function gridKey(a,b){return a+'x'+b}
+function gridBlanks(c){
+ if(c.mode==='random')return new Set(shuffle(tables.flatMap(a=>tables.map(b=>gridKey(a,b)))).slice(0,c.count));
+ if(c.mode==='table')return new Set(tables.map(b=>gridKey(c.table,b)));
+ if(c.mode==='diagonal')return new Set(tables.map(a=>gridKey(a,a)));
+ if(c.mode==='mirror')return new Set(tables.flatMap(a=>tables.filter(b=>a<b).map(b=>gridKey(a,b))));
+ return new Set(range(6,9).flatMap(a=>range(a+1,9).map(b=>gridKey(a,b))));
+}
+function gridTip(c){
+ if(c.mode==='random')return 'Complète les '+c.count+' cases à remplir.';
+ if(c.mode==='table')return 'Complète la ligne de la table de '+c.table+'.';
+ if(c.mode==='diagonal')return 'Complète la diagonale : les multiplications d’un nombre par lui-même.';
+ if(c.mode==='mirror')return 'Complète les cases au-dessus de la diagonale. Les cases symétriques se remplissent toutes seules.';
+ return 'Complète les six cases : 6 × 7, 6 × 8, 6 × 9, 7 × 8, 7 × 9 et 8 × 9. Les cases symétriques se remplissent toutes seules.';
+}
+function newGridState(){
+ const c=cfg.pythagore;
+ grid={blanks:gridBlanks(c),values:{},checks:{},solution:false};
+}
+function renderGridSetup(){
+ phase='grid';const c=cfg.pythagore;
+ newGridState();
+ app.innerHTML=heading(...descriptions.pythagore)+'<section class="panel"><fieldset><legend>Choisis un mode</legend><div class="radio-options">'+Object.entries(gridModes).map(([m,label])=>'<label><input type="radio" name="grid-mode" value="'+m+'" '+(c.mode===m?'checked':'')+'>'+label+'</label>').join('')+'</div></fieldset>'+
+ (c.mode==='random'?'<label>Nombre de cases à compléter <input class="num" id="grid-count" type="number" min="1" max="81" step="1" value="'+c.count+'"></label> <button id="generate">Nouvelle grille</button>':c.mode==='table'?'<label>Table <select id="grid-table">'+tables.map(t=>'<option value="'+t+'" '+(c.table===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':'')+
+ '<div class="actions spaced">'+audioButton()+'<button id="clear-grid">Effacer mes réponses</button><button class="primary" id="check-grid">Vérifier</button><button id="show-grid" hidden>Voir la correction</button></div><p id="grid-tip" class="spaced muted">'+esc(gridTip(c))+'</p><div id="grid-feedback" role="status" hidden></div></section><section class="panel"><div class="legend"><span><span class="swatch blank"></span>Cases à compléter</span>'+(['mirror','minimal'].includes(c.mode)?'<span><span class="swatch mirror"></span>Cases symétriques automatiques</span>':'')+'</div><div class="table-wrap" tabindex="0" aria-label="Table de multiplication, défilement horizontal possible"><table class="pyth" aria-label="Table de Pythagore"><thead><tr><th scope="col">×</th>'+tables.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody id="grid-body"></tbody></table></div></section>';
+ backButton();listenTo(gridTip(c));
+ app.querySelectorAll('[name="grid-mode"]').forEach(r=>r.onchange=()=>{c.mode=r.value;renderGridSetup();app.querySelector('[name="grid-mode"]:checked').focus()});
+ if($('grid-count')){
+  const update=()=>{const el=$('grid-count');c.count=Math.min(81,Math.max(1,Math.trunc(Number(el.value)||1)));el.value=c.count;newGridState();updateGrid();$('grid-tip').textContent=gridTip(c);listenTo(gridTip(c))};
+  $('grid-count').onchange=update;$('generate').onclick=update;
+ }
+ if($('grid-table'))$('grid-table').onchange=()=>{c.table=Number($('grid-table').value);newGridState();updateGrid();$('grid-tip').textContent=gridTip(c);listenTo(gridTip(c))};
+ $('clear-grid').onclick=()=>{grid.values={};grid.checks={};grid.solution=false;updateGrid()};
+ $('check-grid').onclick=checkGrid;
+ $('show-grid').onclick=()=>{grid.solution=true;updateGrid(false);feedbackGrid('Correction affichée. Efface tes réponses pour recommencer.','neutral',false)};
+ updateGrid();
+}
+function updateGrid(clearFeedback=true){
+ const c=cfg.pythagore, mirrored=['mirror','minimal'].includes(c.mode);
+ $('grid-body').innerHTML=tables.map(a=>'<tr><th scope="row">'+a+'</th>'+tables.map(b=>{
+  const k=gridKey(a,b),m=gridKey(b,a),blank=grid.blanks.has(k),mirror=mirrored&&!blank&&grid.blanks.has(m);
+  const source=mirror?m:k;
+  let content,cls=a===b?'diag ':'';
+  if(blank){
+   cls+='blank';
+   content='<input type="text" inputmode="numeric" maxlength="3" autocomplete="off" spellcheck="false" aria-label="'+a+' fois '+b+'" data-cell="'+k+'" value="'+esc(grid.solution?a*b:grid.values[k]||'')+'" '+(grid.solution?'readonly':'')+'><span class="cell-mark" aria-hidden="true"></span>';
+  }else if(mirror){
+   cls+='mirror';
+   content='<span data-mirror="'+source+'" aria-label="'+a+' fois '+b+' : case symétrique">'+esc(grid.solution?a*b:grid.values[source]||'—')+'</span><span class="cell-mark" aria-hidden="true"></span>';
+  }else content=String(a*b);
+  return '<td data-key="'+k+'" data-source="'+source+'" class="'+cls+'">'+content+'</td>';
+ }).join('')+'</tr>').join('');
+ $('grid-body').querySelectorAll('[data-cell]').forEach(input=>{
+  input.addEventListener('input',()=>{
+   input.value=input.value.replace(/\D/g,'').slice(0,3);const k=input.dataset.cell;
+   grid.values[k]=input.value;delete grid.checks[k];
+   const mirror=$('grid-body').querySelector('[data-mirror="'+k+'"]');if(mirror)mirror.textContent=input.value||'—';
+   updateCellMark(k);
+   $('grid-feedback').hidden=true;$('show-grid').hidden=true;
+  });
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const inputs=[...$('grid-body').querySelectorAll('[data-cell]')];const next=inputs[inputs.indexOf(input)+1];if(next)next.focus();else $('check-grid').focus()}});
+ });
+ if(!grid.solution)grid.blanks.forEach(updateCellMark);
+ $('check-grid').disabled=grid.solution;$('show-grid').hidden=true;
+ if(clearFeedback)$('grid-feedback').hidden=true;
+}
+function updateCellMark(k){
+ const state=grid.checks[k]||'';
+ $('grid-body').querySelectorAll('[data-source="'+k+'"]').forEach(td=>{
+  td.classList.toggle('good',state==='good');td.classList.toggle('bad',state==='bad');
+  const mark=td.querySelector('.cell-mark');if(mark)mark.textContent=state==='good'?'✓':state==='bad'?'✗':'';
+  const input=td.querySelector('input');if(input){
+   const [a,b]=k.split('x');input.setAttribute('aria-label',a+' fois '+b+(state==='good'?', juste':state==='bad'?', à revoir':''));
+   if(state==='bad')input.setAttribute('aria-invalid','true');else input.removeAttribute('aria-invalid');
+  }
+ });
+}
+function feedbackGrid(message,type,read=true){
+ const f=$('grid-feedback');f.hidden=false;f.className='feedback '+type;f.textContent=message;
+ if(read&&settings.autoAudio)speak(message);
+}
+function checkGrid(){
+ if(grid.solution)return;
+ let correct=0,empty=0;
+ grid.blanks.forEach(k=>{
+  const [a,b]=k.split('x').map(Number),raw=grid.values[k]||'';
+  if(raw===''){empty++;grid.checks[k]='bad'}
+  else if(Number(raw)===a*b){correct++;grid.checks[k]='good'}
+  else grid.checks[k]='bad';
+  updateCellMark(k);
+ });
+ const total=grid.blanks.size,wrong=total-correct-empty;
+ if(correct===total){feedbackGrid('Bravo ! '+total+' cases sur '+total+' sont correctes.','good');$('show-grid').hidden=true}
+ else{feedbackGrid(correct+' / '+total+' cases correctes. '+(empty?empty+' case'+(empty>1?'s':'')+' à compléter. ':'')+(wrong?wrong+' réponse'+(wrong>1?'s':'')+' à revoir. ':'')+'Essaie encore.','bad');$('show-grid').hidden=false}
+}
+openRoute();
+</script>
+</body>
+</html>
